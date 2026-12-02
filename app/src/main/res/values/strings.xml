@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">FeatureBack</string>
+    <string name="cd_featureback_logo">FeatureBack logo</string>
+    <string name="cd_open_settings">Open Settings</string>
+</resources>
