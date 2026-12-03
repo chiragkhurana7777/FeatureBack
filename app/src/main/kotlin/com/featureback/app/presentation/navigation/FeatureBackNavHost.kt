@@ -15,10 +15,12 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.featureback.app.domain.models.RestorationFeatureType
 import com.featureback.app.features.dashboard.DashboardScreen
 import com.featureback.app.features.deviceinfo.DeviceInfoScreen
 import com.featureback.app.features.diagnostics.DiagnosticsScreen
 import com.featureback.app.features.featurecatalogue.FeatureCatalogueScreen
+import com.featureback.app.features.restoration.RestorationScreen
 import com.featureback.app.features.settings.SettingsScreen
 
 /**
@@ -53,7 +55,8 @@ fun FeatureBackNavHost(
                 tonalElevation = 0.dp,
             ) {
                 BottomNavItem.entries.forEach { item ->
-                    val isSelected = currentDestination == item.destination
+                    val isSelected = currentDestination == item.destination ||
+                        (currentDestination is FeatureBackDestination.Restoration && item == BottomNavItem.FEATURES)
                     NavigationBarItem(
                         selected = isSelected,
                         onClick = { navigateToTopLevel(item.destination) },
@@ -96,18 +99,30 @@ fun FeatureBackNavHost(
                     DashboardScreen(
                         onNavigateToFeatures = { navigateToTopLevel(FeatureBackDestination.Features) },
                         onNavigateToDiagnostics = { navigateToTopLevel(FeatureBackDestination.Diagnostics) },
+                        onNavigateToRestoration = { backStack.add(FeatureBackDestination.Restoration()) },
                         onNavigateToDevice = { navigateToTopLevel(FeatureBackDestination.Device) },
                         onNavigateToSettings = { navigateToTopLevel(FeatureBackDestination.Settings) },
                     )
                 }
                 entry<FeatureBackDestination.Features> {
                     FeatureCatalogueScreen(
+                        onNavigateToRestoration = { featureId ->
+                            backStack.add(FeatureBackDestination.Restoration(featureId))
+                        },
                         onNavigateToSettings = { navigateToTopLevel(FeatureBackDestination.Settings) },
                     )
                 }
                 entry<FeatureBackDestination.Diagnostics> {
                     DiagnosticsScreen(
                         onNavigateToSettings = { navigateToTopLevel(FeatureBackDestination.Settings) },
+                    )
+                }
+                entry<FeatureBackDestination.Restoration> { key ->
+                    val initial = RestorationFeatureType.entries.firstOrNull { it.id == key.featureId }
+                        ?: RestorationFeatureType.CAMERA
+                    RestorationScreen(
+                        initialFeature = initial,
+                        onBackClick = { backStack.removeLastOrNull() },
                     )
                 }
                 entry<FeatureBackDestination.Device> {

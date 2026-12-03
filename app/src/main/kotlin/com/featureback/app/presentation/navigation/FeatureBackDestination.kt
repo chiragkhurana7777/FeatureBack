@@ -21,4 +21,7 @@ sealed interface FeatureBackDestination : NavKey {
 
     @Serializable
     data object Settings : FeatureBackDestination
+
+    @Serializable
+    data class Restoration(val featureId: String? = null) : FeatureBackDestination
 }

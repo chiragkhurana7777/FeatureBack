@@ -1,11 +1,14 @@
 package com.featureback.app.presentation.navigation
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import com.featureback.app.MainActivity
 import org.junit.Rule
 import org.junit.Test
@@ -64,5 +67,21 @@ class FeatureBackNavigationTest {
         composeTestRule.onAllNodesWithText("Camera Restoration").onFirst().performClick()
         composeTestRule.onNodeWithText("Why It Has This Status").assertIsDisplayed()
         composeTestRule.onNodeWithText("Known Limitations").assertIsDisplayed()
+    }
+
+    @Test
+    fun restorationFlow_opensPlannerShowsOsDistinctionAndPreview() {
+        composeTestRule.onNodeWithText("Open OS Experience Restoration").performClick()
+        composeTestRule.onNodeWithText("Current Installed OS").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Preferred Experience").assertIsDisplayed()
+        composeTestRule.onNodeWithText("1. OS Experience Selector").assertIsDisplayed()
+
+        composeTestRule.onNodeWithTag("restoration_list")
+            .performScrollToNode(hasText("Review Restoration Preview"))
+        composeTestRule.onNodeWithText("Review Restoration Preview").performClick()
+        composeTestRule.onNodeWithText("Restoration Preview").assertIsDisplayed()
+        composeTestRule.onNodeWithText("What Would Change").assertIsDisplayed()
+        composeTestRule.onNodeWithText("What Remains Unchanged").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Cancel").performClick()
     }
 }

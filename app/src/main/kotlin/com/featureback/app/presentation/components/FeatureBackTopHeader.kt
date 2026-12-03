@@ -99,7 +99,7 @@ fun FeatureBackTopHeader(
                 }
                 Spacer(modifier = Modifier.height(1.dp))
                 Text(
-                    text = "Stage 2 • Device Intelligence",
+                    text = "Stage 3 • Experience Framework",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

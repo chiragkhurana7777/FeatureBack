@@ -57,6 +57,7 @@ import com.featureback.app.presentation.components.toImageVector
 fun DashboardScreen(
     onNavigateToFeatures: () -> Unit,
     onNavigateToDiagnostics: () -> Unit,
+    onNavigateToRestoration: () -> Unit,
     onNavigateToDevice: () -> Unit,
     onNavigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -92,6 +93,7 @@ fun DashboardScreen(
                 state = state,
                 onNavigateToFeatures = onNavigateToFeatures,
                 onNavigateToDiagnostics = onNavigateToDiagnostics,
+                onNavigateToRestoration = onNavigateToRestoration,
                 onNavigateToDevice = onNavigateToDevice,
                 onNavigateToSettings = onNavigateToSettings,
                 modifier = modifier,
@@ -106,6 +108,7 @@ internal fun DashboardContent(
     state: DashboardUiState.Ready,
     onNavigateToFeatures: () -> Unit,
     onNavigateToDiagnostics: () -> Unit,
+    onNavigateToRestoration: () -> Unit,
     onNavigateToDevice: () -> Unit,
     onNavigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -161,6 +164,13 @@ internal fun DashboardContent(
                             shape = MaterialTheme.shapes.medium,
                         ) {
                             Text("Open Compatibility & Camera2 Diagnostics")
+                        }
+                        androidx.compose.material3.Button(
+                            onClick = onNavigateToRestoration,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium,
+                        ) {
+                            Text("Open OS Experience Restoration")
                         }
                     }
                 }

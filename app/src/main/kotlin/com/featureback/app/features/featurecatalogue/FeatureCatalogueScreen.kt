@@ -37,6 +37,7 @@ import com.featureback.app.presentation.components.FeatureCategoryCard
  */
 @Composable
 fun FeatureCatalogueScreen(
+    onNavigateToRestoration: (String?) -> Unit,
     onNavigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: FeatureCatalogueViewModel = viewModel { FeatureCatalogueViewModel() },
@@ -69,17 +70,24 @@ fun FeatureCatalogueScreen(
             }
 
             item(key = "intro") {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         text = "Feature Catalogue",
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                     Text(
-                        text = "Planned non-root modules built with public Android APIs. Modules are in Stage 1 architectural planning.",
+                        text = "Planned non-root modules built with public Android APIs. Plan your OS experience preferences in the Stage 3 framework.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    androidx.compose.material3.Button(
+                        onClick = { onNavigateToRestoration(null) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.small,
+                    ) {
+                        Text("Open OS Experience Restoration")
+                    }
                 }
             }
 
@@ -112,7 +120,7 @@ fun FeatureCatalogueScreen(
             ) { category ->
                 FeatureCategoryCard(
                     category = category,
-                    onClick = {},
+                    onClick = { onNavigateToRestoration(category.id) },
                     showTechnicalOverview = true,
                 )
             }
