@@ -56,6 +56,7 @@ import com.featureback.app.presentation.components.toImageVector
 @Composable
 fun DashboardScreen(
     onNavigateToFeatures: () -> Unit,
+    onNavigateToDiagnostics: () -> Unit,
     onNavigateToDevice: () -> Unit,
     onNavigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -90,6 +91,7 @@ fun DashboardScreen(
             DashboardContent(
                 state = state,
                 onNavigateToFeatures = onNavigateToFeatures,
+                onNavigateToDiagnostics = onNavigateToDiagnostics,
                 onNavigateToDevice = onNavigateToDevice,
                 onNavigateToSettings = onNavigateToSettings,
                 modifier = modifier,
@@ -103,6 +105,7 @@ fun DashboardScreen(
 internal fun DashboardContent(
     state: DashboardUiState.Ready,
     onNavigateToFeatures: () -> Unit,
+    onNavigateToDiagnostics: () -> Unit,
     onNavigateToDevice: () -> Unit,
     onNavigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -147,10 +150,19 @@ internal fun DashboardContent(
                     visible = contentVisible,
                     enter = fadeIn(animationSpec = tween(420, delayMillis = 60)),
                 ) {
-                    DeviceInfoSummaryCard(
-                        deviceProfile = state.deviceProfile,
-                        onInspectDeviceClick = onNavigateToDevice,
-                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        DeviceInfoSummaryCard(
+                            deviceProfile = state.deviceProfile,
+                            onInspectDeviceClick = onNavigateToDevice,
+                        )
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = onNavigateToDiagnostics,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium,
+                        ) {
+                            Text("Open Compatibility & Camera2 Diagnostics")
+                        }
+                    }
                 }
             }
 

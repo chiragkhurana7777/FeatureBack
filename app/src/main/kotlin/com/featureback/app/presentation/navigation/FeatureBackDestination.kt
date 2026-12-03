@@ -14,6 +14,9 @@ sealed interface FeatureBackDestination : NavKey {
     data object Features : FeatureBackDestination
 
     @Serializable
+    data object Diagnostics : FeatureBackDestination
+
+    @Serializable
     data object Device : FeatureBackDestination
 
     @Serializable

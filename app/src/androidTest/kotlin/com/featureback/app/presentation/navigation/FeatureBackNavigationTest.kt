@@ -2,6 +2,8 @@ package com.featureback.app.presentation.navigation
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.featureback.app.MainActivity
@@ -34,6 +36,9 @@ class FeatureBackNavigationTest {
         composeTestRule.onNodeWithText("Features").performClick()
         composeTestRule.onNodeWithText("Feature Catalogue").assertIsDisplayed()
 
+        composeTestRule.onNodeWithText("Compat").performClick()
+        composeTestRule.onNodeWithText("Device Diagnostics").assertIsDisplayed()
+
         composeTestRule.onNodeWithText("Device").performClick()
         composeTestRule.onNodeWithText("Device Profile").assertIsDisplayed()
 
@@ -42,5 +47,22 @@ class FeatureBackNavigationTest {
 
         composeTestRule.onNodeWithText("Home").performClick()
         composeTestRule.onNodeWithText("Welcome to FeatureBack").assertIsDisplayed()
+    }
+
+    @Test
+    fun diagnosticsTab_completesScanAndOpensDetailSheet() {
+        composeTestRule.onNodeWithText("Compat").performClick()
+        composeTestRule.waitUntil(timeoutMillis = 10_000) {
+            composeTestRule
+                .onAllNodesWithText("Compatibility Overview")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        composeTestRule.onNodeWithText("Compatibility Overview").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Scan Device").assertIsDisplayed()
+
+        composeTestRule.onAllNodesWithText("Camera Restoration").onFirst().performClick()
+        composeTestRule.onNodeWithText("Why It Has This Status").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Known Limitations").assertIsDisplayed()
     }
 }

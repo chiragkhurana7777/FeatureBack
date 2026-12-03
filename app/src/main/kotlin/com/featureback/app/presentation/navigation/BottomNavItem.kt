@@ -1,6 +1,7 @@
 package com.featureback.app.presentation.navigation
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.FactCheck
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Smartphone
@@ -24,6 +25,11 @@ enum class BottomNavItem(
         destination = FeatureBackDestination.Features,
         label = "Features",
         icon = Icons.Rounded.Widgets,
+    ),
+    DIAGNOSTICS(
+        destination = FeatureBackDestination.Diagnostics,
+        label = "Compat",
+        icon = Icons.AutoMirrored.Rounded.FactCheck,
     ),
     DEVICE(
         destination = FeatureBackDestination.Device,

@@ -17,6 +17,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.featureback.app.features.dashboard.DashboardScreen
 import com.featureback.app.features.deviceinfo.DeviceInfoScreen
+import com.featureback.app.features.diagnostics.DiagnosticsScreen
 import com.featureback.app.features.featurecatalogue.FeatureCatalogueScreen
 import com.featureback.app.features.settings.SettingsScreen
 
@@ -94,12 +95,18 @@ fun FeatureBackNavHost(
                 entry<FeatureBackDestination.Home> {
                     DashboardScreen(
                         onNavigateToFeatures = { navigateToTopLevel(FeatureBackDestination.Features) },
+                        onNavigateToDiagnostics = { navigateToTopLevel(FeatureBackDestination.Diagnostics) },
                         onNavigateToDevice = { navigateToTopLevel(FeatureBackDestination.Device) },
                         onNavigateToSettings = { navigateToTopLevel(FeatureBackDestination.Settings) },
                     )
                 }
                 entry<FeatureBackDestination.Features> {
                     FeatureCatalogueScreen(
+                        onNavigateToSettings = { navigateToTopLevel(FeatureBackDestination.Settings) },
+                    )
+                }
+                entry<FeatureBackDestination.Diagnostics> {
+                    DiagnosticsScreen(
                         onNavigateToSettings = { navigateToTopLevel(FeatureBackDestination.Settings) },
                     )
                 }
